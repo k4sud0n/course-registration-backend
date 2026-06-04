@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "course-registration-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  },
+  "vars": {
+    "CORS_ORIGIN": "*"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "course-registration-db",
+      "database_id": "1d813b38-df42-4c01-b44a-36f4fd481359"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COURSE_SEATS",
+        "class_name": "CourseSeat"
+      }
+    ]
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "AUDIT_QUEUE",
+        "queue": "course-registration-audit"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CourseSeat"]
+    }
+  ]
+}
